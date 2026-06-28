@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dev Diary — Blog</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">Dev Diary<span class="dot">.</span></a>
+      <nav class="main-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#newsletter">Newsletter</a>
+      </nav>
+      <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌓</button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero-banner">
+    <div class="banner-inner">
+      <span class="banner-tag">Featured Post</span>
+      <h1 class="banner-title">How I Built My First Full-Stack App in 30 Days</h1>
+      <p class="banner-desc">A raw, honest breakdown of mistakes, wins, and everything I learned shipping solo for the first time.</p>
+      <div class="banner-meta">
+        <span class="avatar">YN</span>
+        <div>
+          <strong>Your Name</strong>
+          <span class="meta-date">June 15, 2025 · 8 min read</span>
+        </div>
+      </div>
+      <a href="post.html" class="btn-read">Read Article →</a>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search articles..." oninput="filterPosts()" />
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <h2 class="section-title">Browse by Topic</h2>
+      <div class="categories">
+        <button class="cat-btn active" onclick="filterByCategory('all', this)">All</button>
+        <button class="cat-btn" onclick="filterByCategory('javascript', this)">JavaScript</button>
+        <button class="cat-btn" onclick="filterByCategory('css', this)">CSS</button>
+        <button class="cat-btn" onclick="filterByCategory('career', this)">Career</button>
+        <button class="cat-btn" onclick="filterByCategory('tools', this)">Tools</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTS GRID -->
+  <section class="section">
+    <div class="container">
+      <div class="posts-grid" id="postsGrid">
+
+        <article class="post-card" data-category="javascript" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#f59e0b,#d97706);">JS</div>
+          <div class="post-body">
+            <span class="post-tag">JavaScript</span>
+            <h3>Understanding Async/Await Once and For All</h3>
+            <p>Promises confused me for months. Here's the mental model that finally made it click.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>May 28, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>6 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="css" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#06b6d4,#0891b2);">CSS</div>
+          <div class="post-body">
+            <span class="post-tag">CSS</span>
+            <h3>CSS Grid vs Flexbox: When to Use Which</h3>
+            <p>Stop guessing. Here's a simple decision framework I use on every project.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>May 10, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>5 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="career" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#10b981,#059669);">🚀</div>
+          <div class="post-thumb-text" style="background: linear-gradient(135deg,#10b981,#059669);">Career</div>
+          <div class="post-body">
+            <span class="post-tag">Career</span>
+            <h3>Getting My First Dev Job Without a CS Degree</h3>
+            <p>Self-taught and scared. This is the actual path I took to land a real offer.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>Apr 22, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>10 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="tools" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#8b5cf6,#6d28d9);">⚙️</div>
+          <div class="post-body">
+            <span class="post-tag">Tools</span>
+            <h3>My VS Code Setup for 2025 (Extensions + Shortcuts)</h3>
+            <p>The exact setup I use every day to code faster and stay focused.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>Apr 5, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>4 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="javascript" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#f97316,#ea580c);">JS</div>
+          <div class="post-body">
+            <span class="post-tag">JavaScript</span>
+            <h3>5 Array Methods Every JS Dev Should Know</h3>
+            <p>map, filter, reduce, find, some — with real examples you'll actually remember.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>Mar 18, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>5 min</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="career" onclick="goToPost('post.html')">
+          <div class="post-thumb" style="background: linear-gradient(135deg,#ec4899,#be185d);">✍️</div>
+          <div class="post-body">
+            <span class="post-tag">Career</span>
+            <h3>Why I Started Writing About Code (And You Should Too)</h3>
+            <p>Writing made me a better developer. Here's how to start even if you hate writing.</p>
+            <div class="post-meta">
+              <span class="avatar sm">YN</span>
+              <span>Mar 2, 2025</span>
+              <span class="dot-sep">·</span>
+              <span>7 min</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="no-results" id="noResults" style="display:none;">No articles found. Try a different search.</p>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="container">
+      <div class="newsletter-box">
+        <span class="nl-icon">✉️</span>
+        <h2>Get new posts in your inbox</h2>
+        <p>No spam. No fluff. Just articles about code, career, and the web — when I publish them.</p>
+        <form class="nl-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" placeholder="your@email.com" required />
+          <button type="submit" class="btn-sub">Subscribe</button>
+        </form>
+        <p class="nl-success" id="nlSuccess">🎉 You're in! Check your inbox.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand">Dev Diary<span class="dot">.</span></span>
+      <p>Written by <strong>Your Name</strong> — Learning in public since 2024.</p>
+      <div class="footer-links">
+        <a href="https://github.com/" target="_blank">GitHub</a>
+        <a href="https://twitter.com/" target="_blank">Twitter</a>
+        <a href="mailto:your@email.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

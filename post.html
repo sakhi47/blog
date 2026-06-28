@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>How I Built My First App — Dev Diary</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">Dev Diary<span class="dot">.</span></a>
+      <nav class="main-nav">
+        <a href="index.html">← Back to Blog</a>
+      </nav>
+      <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+    </div>
+  </header>
+
+  <article class="post-page">
+    <div class="post-page-header">
+      <span class="post-tag">Career</span>
+      <h1>How I Built My First Full-Stack App in 30 Days</h1>
+      <p class="post-page-desc">A raw, honest breakdown of mistakes, wins, and everything I learned shipping solo for the first time.</p>
+      <div class="post-page-meta">
+        <span class="avatar">YN</span>
+        <div>
+          <strong>Your Name</strong>
+          <span class="meta-date">June 15, 2025 · 8 min read</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p>It started as a <em>weekend project</em>. Thirty days later, I had shipped something real — with users, bugs, and a database that actually worked.</p>
+
+      <h2>The Idea</h2>
+      <p>I wanted to build a simple task manager. Nothing fancy. But I made a rule for myself: no tutorials for this one. I would figure things out from documentation and error messages.</p>
+
+      <blockquote>
+        "The best way to learn is to build something that breaks — and then fix it."
+      </blockquote>
+
+      <h2>Week 1: Planning (and Procrastinating)</h2>
+      <p>I spent the first three days drawing wireframes and arguing with myself about which database to use. Looking back, I wasted too much time here. The lesson: <strong>just start building</strong>. You'll refactor everything anyway.</p>
+
+      <h2>Week 2: The Backend</h2>
+      <p>This is where things got real. Setting up a REST API felt overwhelming at first, but breaking it into tiny pieces helped. First endpoint: <code>GET /tasks</code>. That's it. Ship one thing at a time.</p>
+
+      <pre><code>// My first real API route
+app.get('/tasks', async (req, res) => {
+  const tasks = await db.query('SELECT * FROM tasks');
+  res.json(tasks.rows);
+});</code></pre>
+
+      <h2>Week 3: Frontend Chaos</h2>
+      <p>Connecting the frontend to the backend was humbling. CORS errors haunted me for two days. But every error taught me something. I started keeping a <em>bug journal</em> — one of the best decisions I made.</p>
+
+      <h2>Week 4: Ship It</h2>
+      <p>I deployed on a Tuesday night. It was rough. The UI wasn't pretty. But it worked. And three friends actually used it. That felt incredible.</p>
+
+      <h2>What I Learned</h2>
+      <ul>
+        <li>Start small. Seriously small.</li>
+        <li>Read error messages — they're telling you exactly what's wrong.</li>
+        <li>Shipping imperfect > polishing forever.</li>
+        <li>The community is incredibly helpful. Ask questions.</li>
+      </ul>
+
+      <p>If you're thinking about building your first project — do it. Right now. Close this tab and start.</p>
+    </div>
+
+    <div class="post-footer">
+      <a href="index.html" class="btn-back">← All Articles</a>
+    </div>
+  </article>
+
+  <script src="script.js"></script>
+</body>
+</html>
